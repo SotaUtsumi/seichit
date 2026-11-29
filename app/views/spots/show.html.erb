@@ -1,0 +1,16 @@
+<h1><%= @spot.title %></h1>
+
+<p><strong>作品名・歴史背景：</strong><%= @spot.work_name %></p>
+<p><strong>ジャンル：</strong><%= @spot.genre.name %></p>
+<p><strong>住所：</strong><%= @spot.address %></p>
+<p><strong>概要・楽しみ方：</strong><br><%= simple_format(@spot.body) %></p>
+<p><strong>投稿者：</strong><%= @spot.user.name %></p>
+
+<% if user_signed_in? && @spot.user == current_user %>
+  <div>
+    <%= link_to "編集する", edit_spot_path(@spot) %>
+    <%= button_to "削除する", spot_path(@spot), method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+  </div>
+<% end %>
+
+<p><%= link_to "一覧に戻る", spots_path %></p>

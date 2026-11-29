@@ -1,0 +1,32 @@
+<%= render 'layouts/error_messages', model: spot %>
+
+<%= form_with model: spot do |f| %>
+  <div>
+    <%= f.label :title, "聖地名（必須）" %><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :genre_id, "ジャンル（必須）" %><br>
+    <%= f.collection_select :genre_id, Genre.all, :id, :name, { prompt: "選択してください" } %>
+  </div>
+
+  <div>
+    <%= f.label :work_name, "作品名・歴史背景（必須）" %><br>
+    <%= f.text_field :work_name %>
+  </div>
+
+  <div>
+    <%= f.label :address, "住所（必須）" %><br>
+    <%= f.text_field :address %>
+  </div>
+
+  <div>
+    <%= f.label :body, "概要・楽しみ方（必須）" %><br>
+    <%= f.text_area :body, rows: 5 %>
+  </div>
+
+  <div>
+    <%= f.submit submit_label %>
+  </div>
+<% end %>

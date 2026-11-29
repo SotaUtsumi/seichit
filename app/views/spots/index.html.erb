@@ -1,0 +1,12 @@
+<h1>聖地一覧</h1>
+<% if user_signed_in? %>
+  <p><%= link_to "新規聖地を投稿する", new_spot_path %></p>
+<% end %>
+
+<% @spots.each do |spot| %>
+  <div style="border-bottom: 1px solid #ccc; padding: 10px 0;">
+    <h3><%= link_to spot.title, spot_path(spot) %></h3>
+    <p>作品名：<%= spot.work_name %> ｜ ジャンル：<%= spot.genre.name %></p>
+    <p>投稿者：<%= spot.user.name %></p>
+  </div>
+<% end %>
