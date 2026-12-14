@@ -18,6 +18,7 @@ user2 = User.find_or_create_by!(email: "test2@example.com") do |user|
   user.introduction = "アニメ・映画のロケ地を探しています。"
 end
 
+
 history_genre = Genre.find_by!(name: "歴史・史跡")
 anime_genre   = Genre.find_by!(name: "アニメ・漫画")
 
